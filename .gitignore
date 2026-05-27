@@ -1,0 +1,122 @@
+# firemoat-uw .gitignore
+# started this at like 11pm, kept adding stuff — Priya kept pinging me about the lidar dumps being in the repo again
+
+# --- OS junk ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+.env
+.env.local
+.env.*.local
+# но не .env.example — его надо коммитить
+!.env.example
+
+# --- satellite imagery cache ---
+# these get MASSIVE. DO NOT commit. ever. (looking at you, felix)
+data/sat_cache/
+data/imagery_raw/
+data/tiles/
+*.tif
+*.tiff
+*.geotiff
+*.jp2
+# sentinel-2 specific
+S2*/
+L8*/
+MSIL1C/
+MSIL2A/
+
+# --- LIDAR raw dumps ---
+# CR-2291: figure out a proper LFS setup for these someday
+data/lidar/
+data/lidar_raw/
+data/pointclouds/
+*.las
+*.laz
+*.ply
+*.pcd
+# processed intermediates too
+data/chm/
+data/dsm/
+data/dtm/
+
+# --- model weights / training artifacts ---
+# don't @ me, 847MB checkpoint files have no business in git
+models/weights/
+models/checkpoints/
+models/runs/
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.onnx
+*.pkl
+*.joblib
+# tensorboard logs
+runs/
+lightning_logs/
+wandb/
+
+# --- credentials / secrets ---
+# TODO: move everything to vault, blocked since March 14 (JIRA-8827)
+credentials.json
+credentials_*.json
+service_account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+gcp_sa_key.json
+aws_credentials
+.aws/
+firebase-adminsdk*.json
+# local overrides
+config/local_*.yaml
+config/secrets.yaml
+secrets/
+
+# --- jupyter ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# --- misc project stuff ---
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.log
+logs/
+tmp/
+scratch/
+# mein persönlicher chaos-ordner
+felix_scratch/
+priya_notes/
+local_experiments/
+
+# --- scoring output cache ---
+# these are big and reproducible, no point tracking them
+output/scores/
+output/reports/
+output/viz/
+*.parquet

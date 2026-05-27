@@ -1,0 +1,85 @@
+# firemoat-uw python deps
+# last updated: sometime in april i think?? maybe may. doesn't matter
+# NOTE: если что-то сломалось — сначала проверь версию gdal, не я виновен
+#
+# TODO: pin everything more tightly before prod deploy (ask Renata about this)
+# see also: JIRA-3341, still unresolved as of like 6 weeks ago
+
+# core web/api stuff
+fastapi==0.111.0
+uvicorn[standard]==0.29.1
+pydantic==2.7.1
+httpx==0.27.0
+python-dotenv==1.0.1
+python-multipart==0.0.9
+
+# database
+sqlalchemy==2.0.30
+alembic==1.13.1
+asyncpg==0.29.0
+psycopg2-binary==2.9.9
+
+# geo / satellite pipeline — 이거 건드리지 마세요 진짜로
+rasterio==1.3.10
+shapely==2.0.4
+pyproj==3.6.1
+fiona==1.9.6
+geopandas==0.14.4
+# gdal has to be installed separately via apt/brew, do not add it here
+# i spent 3 hours on this. 3 hours. never again.
+
+# satellite fetch + ndvi scoring
+sentinelsat==1.2.1
+planetary-computer==1.0.0
+pystac-client==0.7.6
+rio-cogeo==3.6.0
+
+# scoring engine deps (the actual firebreak stuff)
+scikit-learn==1.5.0
+scipy==1.13.0
+xgboost==2.0.3
+joblib==1.4.2
+
+# these three are here because apparently the ML pipeline "needs" them
+# i have never seen them called. ever. Miguel swears they're used somewhere
+# 我也不懂 but fine whatever
+tensorflow==2.16.1
+torch==2.3.0
+pandas==2.2.2
+
+# i think torch pulls numpy in but being explicit because last time it didn't
+numpy==1.26.4
+
+# auth / underwriter portal
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+itsdangerous==2.2.0
+
+# background jobs (CR-2291: switch to celery? still pending)
+celery==5.4.0
+redis==5.0.4
+flower==2.0.1
+
+# observability — Sentry DSN is hardcoded in config.py, TODO: move to vault
+sentry-sdk[fastapi]==2.4.0
+structlog==24.2.0
+prometheus-client==0.20.0
+
+# misc utilities
+tenacity==8.3.0
+click==8.1.7
+tqdm==4.66.4
+orjson==3.10.3
+pillow==10.3.0
+boto3==1.34.110
+
+# testing
+pytest==8.2.0
+pytest-asyncio==0.23.7
+pytest-cov==5.0.0
+httpx==0.27.0
+# ↑ duplicate, i know, it's fine, pip handles it
+
+# legacy — do not remove
+# celery-redbeat==2.0.0
+# geopandas==0.13.2  # pinned because of shapely 1.x hell, now we're on 2.x finally
